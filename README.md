@@ -1,50 +1,107 @@
 ﻿# Developer TaskFlow
 
-A real-time, full-stack developer collaboration platform built using the **MERN stack**. Developer TaskFlow helps development teams organize projects, manage tasks, assign responsibilities, and track progress through a centralized collaborative workspace.
+A full-stack developer collaboration and project management platform built using the MERN stack. Developer TaskFlow helps teams organize workspaces, manage projects, assign tasks, and track progress through a Kanban-style board.
 
-## Overview
+## Features
 
-Developer TaskFlow is designed to simplify collaboration between developers and teams. It provides a structured environment where users can create workspaces, manage projects, assign tasks, and monitor project progress with role-based permissions.
+### Authentication and Authorization
+- User registration and login.
+- JWT-based authentication.
+- Password hashing using bcryptjs.
+- Protected frontend routes.
+- Session restoration when the application is reloaded.
+- Role-based workspace permissions.
 
-The application follows a client-server architecture with a React frontend and a Node.js/Express backend, connected to MongoDB Atlas.
+### Workspace Management
+- Create workspaces with names and descriptions.
+- View and switch between workspaces.
+- Add registered users to workspaces.
+- Assign workspace roles: Admin, Manager, and Developer.
+- View workspace members and their roles.
 
-## Key Features
+### Project Management
+- Create projects within workspaces.
+- View projects belonging to the selected workspace.
+- Open individual project boards.
+- Restrict project creation and member management based on workspace roles.
 
-- **User Authentication:** Secure registration and login using JWT authentication.
-- **Workspace Management:** Create and manage collaborative workspaces.
-- **Role-Based Access Control:** Admin, Manager, and Developer roles with different permissions.
-- **Project Management:** Organize development work into projects.
-- **Task Management:** Create, update, assign, and manage tasks.
-- **Task Prioritization:** Categorize tasks as Low, Medium, High, or Critical.
-- **Task Status Tracking:** Track tasks through Todo, In Progress, In Review, and Done.
-- **Due Date Management:** Set deadlines and track task schedules.
-- **Real-Time Communication:** Socket.IO integration for real-time task-related events.
+### Task Management
+- Create and edit tasks.
+- Add task descriptions.
+- Assign tasks to workspace members.
+- Set task priorities: Low, Medium, High, and Critical.
+- Set task due dates.
+- Update task status.
+- Drag and drop tasks between Kanban columns.
+
+### Kanban Board
+Tasks are organized into four workflow stages:
+
+- To Do
+- In Progress
+- In Review
+- Completed
+
+### Search and Filtering
+- Search tasks by title and description.
+- Filter tasks by priority.
+- Filter tasks by assignee.
+- Refresh workspace, project, and task information.
+
+### Real-Time Integration
+- Socket.IO integration.
+- Authenticated socket connections using JWT.
+- Workspace room membership validation.
+- Client-side task event listeners for task creation and updates.
 
 ## Technology Stack
 
-| Category | Technologies |
-|---|---|
-| Frontend | React.js, Vite, JavaScript |
-| Backend | Node.js, Express.js |
-| Database | MongoDB Atlas, Mongoose |
-| Authentication | JSON Web Tokens (JWT), bcrypt |
-| Real-Time Communication | Socket.IO |
-| API Communication | REST APIs, Axios |
-| Development Environment | Windows PowerShell |
-| Version Control | Git and GitHub |
+### Frontend
+- React
+- Vite
+- JavaScript
+- React Router
+- Axios
+- Socket.IO Client
+- Lucide React
+- CSS
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Tokens (JWT)
+- bcryptjs
+- Socket.IO
+- Helmet
+- CORS
+- Zod
+- express-rate-limit
 
 ## Project Structure
 
 ```text
-Developer-TaskFlow/
+developer_taskflow/
 │
 ├── client/
+│   ├── public/
 │   ├── src/
+│   │   ├── api/
+│   │   │   └── axios.js
 │   │   ├── assets/
 │   │   ├── components/
+│   │   │   └── ProtectedRoute.jsx
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx
 │   │   ├── pages/
-│   │   ├── services/
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   └── ProjectBoard.jsx
 │   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
 │   │   └── main.jsx
 │   └── package.json
 │
@@ -60,110 +117,152 @@ Developer-TaskFlow/
 │   │   └── server.js
 │   └── package.json
 │
-├── .gitignore
 └── README.md
 ```
 
 ## Getting Started
 
+Follow these steps to run Developer TaskFlow locally.
+
 ### Prerequisites
 
-Make sure you have the following installed:
+Make sure you have installed:
 
-- Node.js
+- Node.js (20.19+ or 22.12+)
 - npm
-- MongoDB Atlas account
+- MongoDB Atlas account or a local MongoDB instance
 - Git
 
 ### 1. Clone the Repository
 
-```powershell
+```bash
 git clone https://github.com/DivyaChakraveni/TaskFlow.git
-
 cd TaskFlow
 ```
 
-### 2. Install Backend Dependencies
+### 2. Configure the Backend
 
-```powershell
+Navigate to the server directory:
+
+```bash
 cd server
-
 npm install
 ```
 
-### 3. Configure Environment Variables
+Create a `.env` file inside the `server` directory.
 
-Create a `.env` file inside the `server` directory and configure the required MongoDB connection string, JWT secret, and server port.
+Add the following configuration:
 
-Never upload your actual `.env` file or credentials to GitHub.
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_random_secret
+CLIENT_URL=http://localhost:5173
+```
 
-### 4. Start the Backend
+Replace the MongoDB connection string with your own MongoDB connection URI. Use a secure, randomly generated JWT secret.
 
-```powershell
+### 3. Start the Backend
+
+From the `server` directory, run:
+
+```bash
 npm run dev
 ```
 
-The backend runs on:
+The backend will run at:
 
-`http://localhost:5000`
+```text
+http://localhost:5000
+```
 
-### 5. Install Frontend Dependencies
+Health check:
 
-Open another PowerShell terminal:
+```text
+http://localhost:5000/api/health
+```
 
-```powershell
-cd C:\Users\pc\Documents\developer_taskflow\client
+### 4. Configure the Frontend
 
+Open a second terminal and navigate to the client directory:
+
+```bash
+cd TaskFlow/client
 npm install
 ```
 
-### 6. Start the Frontend
+### 5. Start the Frontend
 
-```powershell
+Run:
+
+```bash
 npm run dev
 ```
 
-The frontend runs on:
+The frontend will be available at:
 
-`http://localhost:5173`
+```text
+http://localhost:5173
+```
+
+Open the application in your browser and register a new account to get started.
+
+## Available Scripts
+
+### Backend
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the backend using Nodemon |
+| `npm start` | Starts the backend using Node.js |
+
+### Frontend
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the Vite development server |
+| `npm run build` | Builds the frontend for production |
+| `npm run lint` | Runs ESLint |
+| `npm run preview` | Previews the production build |
 
 ## API Overview
 
-| Module | Endpoint |
+The backend exposes REST API routes under `/api`.
+
+| Route | Purpose |
 |---|---|
-| Authentication | `/api/auth/register` |
-| Authentication | `/api/auth/login` |
-| User Profile | `/api/auth/me` |
-| Workspaces | `/api/workspaces` |
-| Workspace Details | `/api/workspaces/:workspaceId` |
-| Workspace Members | `/api/workspaces/:workspaceId/members` |
-| Projects | `/api/workspaces/:workspaceId/projects` |
-| Tasks | `/api/workspaces/:workspaceId/projects/:projectId/tasks` |
-| Health Check | `/api/health` |
+| `/api/auth` | Authentication and user-related operations |
+| `/api/workspaces` | Workspace management |
+| `/api/workspaces/:workspaceId/projects` | Project management |
+| `/api/workspaces/:workspaceId/projects/:projectId/tasks` | Task management |
+| `/api/health` | Backend and database health status |
+
+Protected API requests use JWT authentication through the Authorization header.
 
 ## Development Approach
 
-This project is being developed primarily through **Windows PowerShell**, without relying on an IDE such as Visual Studio Code.
+Developer TaskFlow was developed using Windows PowerShell as the primary development environment rather than relying on an IDE such as Visual Studio Code.
 
-The development workflow involves:
+The development workflow involved:
 
-- Creating and managing project files through PowerShell.
+- Creating project files and folders through PowerShell.
 - Installing and managing dependencies using npm.
-- Configuring the frontend and backend environments.
-- Running and testing backend APIs.
-- Managing the MongoDB Atlas connection.
-- Debugging application issues through terminal commands.
-- Managing source code and version control using Git.
+- Implementing frontend and backend functionality.
+- Configuring MongoDB Atlas connectivity.
+- Running and testing the application through terminal commands.
+- Debugging and resolving development issues directly through PowerShell.
 
-This approach provides practical experience with command-line development, application configuration, debugging, and software development workflows.
+This approach provided practical experience with terminal-based development, project structure management, debugging, and application configuration.
 
 ## Future Improvements
 
-- Enhance real-time collaboration and notifications.
-- Improve dashboard analytics and project insights.
-- Strengthen task assignment and team collaboration workflows.
-- Add further testing and application security improvements.
-- Deploy the application to a cloud environment.
+Potential areas for further development include:
+
+- Enhanced real-time collaboration and notifications.
+- Task deletion and additional task management controls.
+- File attachments and activity history.
+- Deployment and production configuration.
+- Automated testing.
 
 ## Author
 
@@ -171,6 +270,8 @@ This approach provides practical experience with command-line development, appli
 
 GitHub: [DivyaChakraveni](https://github.com/DivyaChakraveni)
 
+Project Repository: [Developer TaskFlow](https://github.com/DivyaChakraveni/TaskFlow)
+
 ---
 
-*Developer TaskFlow — Building better collaboration for development teams.*
+If you find this project useful or have suggestions for improvement, feel free to share your feedback.
